@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', sans-serif;
+       
+      }
+      body {
+        background-color: #0a0a0a;
+        color: #ffffff;
+        line-height: 1.6;
+        overflow-x: hidden;
+       
+      }
+      .left-nav{
+        position: fixed;
+        left: 30px ;
+        top: 120px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        z-index: 100;
+      }
+      .left-nav a{
+        color: #888888;
+        text-decoration: none;
+        font-size: 13px;
+        transition: 0.3s;
+      }
+      .right-socials{
+        position: fixed;
+        right: 30px;
+        top: 120px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        z-index: 100;
+      }
+      .right-socials a{
+        color: #888888;
+        font-size: 15px;
+        transition: 0.3s;
+      }
+      .right-socials a:hover{
+        color: #ffffff;
+      }
+      .container{
+        max-width: 900px;
+        margin: 0 auto ;
+        padding: 15px 20px;
+      }
+      .hero{
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 85vh;
+        padding-top: 40px;
+        border-bottom: 1px solid #242424;
+      }
+      .bg-watermark{
+        position: absolute;
+        top: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 200px;
+        font-weight: 800;
+        color: rgba(255, 255, 255, 0.04);
+        letter-spacing: 15px;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .hero-content{
+        position: relative;
+        z-index: 1;
+        max-width: 500px;
+      }
+      quote {
+        font-size: 11px;
+        color: #888888;
+        margin-bottom: 25px;
+        max-width: 340px;
+      }
+      .quote span{
+        display: inline-block;
+        margin-top: 6px;
+        padding: 2px 8px;
+        background: #1a1a1a;
+        border-radius: 4px;
+        font-size: 10px;
+      }
+      .hero h1{
+        font-size: 52px;
+        font-weight: 700;
+        letter-spacing: -1px;
+        margin-bottom: 5px;
+      }
+      .hero h2{
+        font-size: 18px;
+        font-weight: 500;
+        color: #cccccc;
+        margin-bottom: 15px;
+      }
+      .hero p {
+        font-size: 13px;
+        color: #888888;
+        margin-bottom: 30px;
+        max-width: 400px;
+      }
+      .btn-group{
+        display: flex;
+        gap: 12px;
+      }
+      .hero-image {
+        position: relative;
+        width: 250px;
+        height: 320px;
+        display: flex;
+        background: transparent;
+      }
+      .hero-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: top;
+        mix-blend-mode: lighten;
+         
+      }
+      .btn {
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: 0.3s;
+  cursor: pointer;
+
+  .btn a {
+    text-decoration:none ;
+  }
+}
+
+.btn-primary {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #ffffff;
+  border-radius: 4px;
+  padding: 10px;
+
+}
+
+.btn-primary:hover {
+  background-color: #bc1414;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid #242424;
+  margin-left: 10px;
+  border-radius: 4px;
+  padding: 10px;
+
+}
+
+.btn-secondary:hover {
+  border-color: #b51414;
+}
+
+section {
+  padding: 80px 0;
+  border-bottom: 1px solid;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #e06d53;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.about-desc {
+  font-size: 13px;
+  color: #888888;
+  max-width: 600px;
+  margin-bottom: 35px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  background-color: #121212;
+  border: 1px solid #242424;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+.stat-card h3 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.stat-card p {
+  font-size: 12px;
+  color: #888888;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.skill-card {
+  background-color: #121212;
+  border: 1px solid #242424;
+  padding: 18px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.skill-card:hover {
+  background-color: #181818;
+  border-color: #383838;
+}
+
+.skill-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.skill-header i {
+  color: #888888;
+}
+
+.skill-card p {
+  font-size: 11px;
+  color: #888888;
+  line-height: 1.4;
+}
+
+
+
+
+    </style>
+</head>
+<body>
+    
+    <nav class="left-nav">
+        <a href="About">About</a>
+        <a href="Skills">skills</a>
+        <a href="Projects">Contact</a>
+        <a href="Contact">Contact</a>
+    </nav>
+
+    <div class="right-socials">
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-linking-in"></i> </a>
+        <a href="#"><i class="fab fa-twitter"></i> </a>
+        <a href="#"><i class="fab fa-instagram"></i> </a>
+        <a href="#"><i class="fas fa-globe"></i> </a>
+        <a href="#"><i class="far fa-envelope"></i> </a>
+    </div>
+
+    <div class="container">
+        <header class="hero" id="home">
+            <div class="bg-watermark">SURAJ</div>
+
+             <div class="hero-content">
+                <div class="quote">
+                    'Many of life's failures are people who did not realize how close they <br> were to success wher they gave up.
+                    <span class="quote-tag">perseverance</span>
+                </div>
+
+                 <h1>Namaste <span>⚡</span></h1>
+        <h2>Web Developer</h2>
+        <p class="hero-desc"> 
+          Building high-performance web experiences with clean design. Crafting intuitive, pixel-perfect user interfaces with modern frontend technologies.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#projects" class="btn-primary"><b>View Projects ↓</b></a>
+          <a href="#contact" class="btn-secondary"><b>Contact Me</b></a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="my image.jpeg" alt="Developer Portrait">
+      </div>
+    </header>
+
+    <section id="about">
+      <div class="section-label">01 / ABOUT ME</div>
+      <h2 class="section-title">Building Digital Experiences with Purpose</h2>
+      <p class="section-subtitle">
+        I'm a passionate Web Developer focused on crafting high-performance, responsive web applications with clean, scalable code. Bridging the gap between engineering and aesthetics to build seamless user experiences.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>1+</h3>
+          <p>Years Experience</p>
+        </div>
+        <div class="stat-card">
+          <h3>5+</h3>
+          <p>Projects Completed</p>
+        </div>
+        <div class="stat-card">
+          <h3>100%</h3>
+          <p>Client Satisfaction</p>
+        </div>
+      </div>
+    </section>
+    <section id="skills">
+      <div class="section-label">02 / TECH STACK</div>
+      <h2 class="section-title">Technologies & Tools I Use</h2>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-header"><i class="fab fa-react"></i> React</div>
+          <p>Building interactive UIs and single-page web applications.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-header"><i class="fas fa-bolt"></i> Next.js</div>
+          <p>Server-side rendering and optimized full-stack apps.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-header"><i class="fab fa-node-js"></i> Node.js</div>
+          <p>Scalable backend APIs and server-side development.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-header"><i class="fab fa-js"></i> JavaScript</div>
+          <p>Clean, modern ES6+ logic for dynamic web features.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-header"><i class="fas fa-wind"></i> Tailwind CSS</div>
+          <p>Rapid, responsive styling with utility-first CSS.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-header"><i class="fas fa-code"></i> TypeScript</div>
+          <p>Type-safe JavaScript for reliable, maintainable code.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-header"><i class="fab fa-html5"></i> HTML5 & CSS3</div>
+          <p>Semantic markup and modern grid/flexbox layouts.</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-header"><i class="fab fa-git-alt"></i> Git & GitHub</div>
+          <p>Version control and collaborative workflows.</p>
+        </div>
+      </div>
+    </section>
+    <button onclick="window.print()">print</button>
+
+    </div>
+    
+</body>
+</html>
